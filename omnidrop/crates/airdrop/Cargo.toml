@@ -1,0 +1,34 @@
+[package]
+name = "airdrop"
+description = "AirDrop application layer: discovery, TLS, /Discover, /Ask and /Upload"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bytes = "1.12.2"
+flate2 = "1.1.11"
+http-body-util = "0.1.5"
+httparse = "1.10.1"
+hyper = { version = "1.13.1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+plist = "1.11.0"
+rand = "0.10.5"
+rcgen = { version = "0.14.12", default-features = false, features = ["ring", "pem"] }
+simple-dns = "0.13.1"
+socket2 = "0.6.7"
+tempfile = "3.27.0"
+thiserror = "2.0.23"
+tokio = { version = "1.55.0", features = ["net", "rt-multi-thread", "macros", "sync", "time", "io-util"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12", "logging"] }
+tracing = "0.1.45"
+walkdir = "3.1.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bluer = { version = "0.17.4", features = ["bluetoothd"] }
+
+[dev-dependencies]
+rand = "0.10.5"
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["full"] }

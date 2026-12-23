@@ -1,0 +1,23 @@
+[package]
+name = "omnidrop"
+description = "File sharing with nearby devices for Windows and Linux"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+airdrop = { version = "0.1.0", path = "../airdrop" }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+dirs = "7.0.0"
+eframe = { version = "0.35.0", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+gethostname = "1.1.0"
+open = "5.4.5"
+rfd = "0.18.0"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_System_Console"] }
