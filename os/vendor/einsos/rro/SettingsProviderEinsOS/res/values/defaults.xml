@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Standardwerte beim ersten Start. Nutzer können sie in den Einstellungen ändern.
+     Namen müssen in frameworks/base/packages/SettingsProvider/res/values/defaults.xml existieren. -->
+<resources>
+    <!-- Nachrichteninhalte nicht auf dem Sperrbildschirm zeigen -->
+    <bool name="def_lock_screen_allow_private_notifications">false</bool>
+    <!-- Kein QR-Scanner ohne Entsperren -->
+    <bool name="def_lock_screen_show_qr_code_scanner">false</bool>
+    <!-- Bildschirm nach 30 statt 60 Sekunden aus -->
+    <integer name="def_screen_off_timeout">30000</integer>
+    <!-- Funk nur, wenn der Nutzer ihn einschaltet -->
+    <bool name="def_bluetooth_on">false</bool>
+    <bool name="def_wifi_wakeup_enabled">false</bool>
+    <!-- Nicht zu offenen WLANs verleiten -->
+    <bool name="def_networks_available_notification_on">false</bool>
+</resources>
